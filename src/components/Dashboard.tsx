@@ -540,6 +540,10 @@ export default function Dashboard({
                             alt={`Screenshot ${idx + 1}`}
                             className={styles.screenshotThumb}
                             onClick={() => setActiveImage(url)}
+                            onError={(e) => {
+                              (e.currentTarget as HTMLImageElement).src = 
+                                "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%2364748b'><rect width='24' height='24' fill='%231e293b'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-size='8'>No Image</text></svg>";
+                            }}
                           />
                         ))}
                       </div>
@@ -807,6 +811,10 @@ export default function Dashboard({
                           style={{ width: "100%", height: "140px", objectFit: "cover", borderRadius: "8px", border: "1px solid rgba(255,255,255,0.1)", transition: "transform 0.2s" }}
                           onMouseOver={(e) => (e.currentTarget.style.transform = "scale(1.03)")}
                           onMouseOut={(e) => (e.currentTarget.style.transform = "scale(1)")}
+                          onError={(e) => {
+                            (e.currentTarget as HTMLImageElement).src = 
+                              "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 24 24' fill='%2364748b'><rect width='24' height='24' fill='%231e293b'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='%2394a3b8' font-size='8'>No Image</text></svg>";
+                          }}
                         />
                         <div style={{ position: "absolute", bottom: "0.4rem", right: "0.4rem", background: "rgba(0,0,0,0.7)", padding: "0.2rem 0.5rem", borderRadius: "4px", fontSize: "0.75rem", color: "#fff" }}>
                           🔍 확대
