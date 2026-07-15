@@ -2,6 +2,10 @@ FROM node:22-slim
 
 WORKDIR /app
 
+# Set container timezone to KST (Asia/Seoul)
+RUN apt-get update && apt-get install -y tzdata && rm -rf /var/lib/apt/lists/*
+ENV TZ=Asia/Seoul
+
 # Copy dependency files
 COPY package.json package-lock.json ./
 

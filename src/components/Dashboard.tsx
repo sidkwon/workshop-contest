@@ -599,6 +599,7 @@ export default function Dashboard({
                       </div>
                        <span style={{ fontSize: "0.75rem", color: "var(--text-muted)", whiteSpace: "nowrap", flexShrink: 0 }} suppressHydrationWarning>
                         {new Date(sub.createdAt).toLocaleDateString("ko-KR", {
+                          timeZone: "Asia/Seoul",
                           month: "short",
                           day: "numeric",
                           hour: "2-digit",
@@ -745,7 +746,7 @@ export default function Dashboard({
               <div>
                 <h2 style={{ fontSize: "1.5rem", margin: 0, color: "#fff" }}>{viewingSubmission.title}</h2>
                 <div style={{ color: "var(--text-secondary)", fontSize: "0.85rem" }}>
-                  제출자: <strong style={{ color: "#fff" }}>{viewingSubmission.user.name || "참석자"}</strong> • {new Date(viewingSubmission.createdAt).toLocaleString("ko-KR")}
+                  제출자: <strong style={{ color: "#fff" }}>{viewingSubmission.user.name || "참석자"}</strong> • {new Date(viewingSubmission.createdAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })}
                 </div>
               </div>
             </div>

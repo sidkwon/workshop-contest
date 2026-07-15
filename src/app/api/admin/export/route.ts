@@ -70,7 +70,7 @@ export async function GET(req: NextRequest) {
         sub.summary || "",
         sub.evaluationReason || "",
         hashtagsStr,
-        new Date(sub.createdAt).toLocaleString("ko-KR"),
+        new Date(sub.createdAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }),
         screenshotsStr
       ].map(escapeCsvCell).join(",");
     });

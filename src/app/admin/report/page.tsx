@@ -125,7 +125,7 @@ export default function AdminReportPage() {
                   </td>
                   <td style={{ padding: "1rem 0.5rem" }}>👍 {sub.votes?.length || 0}</td>
                   <td style={{ padding: "1rem 0.5rem", color: "var(--text-muted)", fontSize: "0.8rem" }}>
-                    {new Date(sub.createdAt).toLocaleString("ko-KR")}
+                    {new Date(sub.createdAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul" })}
                   </td>
                 </tr>
               ))}
