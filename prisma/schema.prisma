@@ -1,0 +1,44 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String       @id @default(uuid())
+  email         String       @unique
+  name          String?
+  image         String?
+  submissions   Submission[]
+  votes         Vote[]
+  createdAt     DateTime     @default(now())
+}
+
+model Submission {
+  id           String   @id @default(uuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String   // Project name / target goal
+  rawChatLog   String   // Copied chat history
+  summary      String   // Gemini-generated summary
+  screenshots  String   // JSON array of file paths (max 3 files)
+  hashtags     String   @default("[]") // JSON array of 3 hashtags
+  score        Float?   // Gemini evaluation score (0.0 to 5.0)
+  evaluationReason String? // Gemini evaluation reasoning
+  votes        Vote[]
+  createdAt    DateTime @default(now())
+}
+
+model Vote {
+  id           String     @id @default(uuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  submissionId String
+  submission   Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  createdAt    DateTime   @default(now())
+
+  @@unique([userId, submissionId]) // Prevents duplicate votes per submission
+}

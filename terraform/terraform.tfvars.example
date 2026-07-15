@@ -1,0 +1,15 @@
+project_id          = "YOUR_GCP_PROJECT_ID"
+region              = "asia-northeast3"
+app_name            = "workshop-contest"
+
+# NextAuth & Google OAuth Credentials
+nextauth_secret     = "YOUR_NEXTAUTH_SECRET_KEY"
+nextauth_url        = "https://workshop-contest-167895278235.asia-northeast3.run.app"
+google_client_id    = "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com"
+google_client_secret = "YOUR_GOOGLE_CLIENT_SECRET"
+
+# Gemini API Credentials
+gemini_api_key      = "YOUR_GEMINI_API_KEY"
+
+# Access Domain Restrictions
+allowed_domains     = "google.com"

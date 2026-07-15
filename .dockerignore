@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.env
+env.yaml
+.DS_Store
+README.md
+AGENTS.md
+CLAUDE.md
